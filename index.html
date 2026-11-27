@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MATH RUSH is a fast, focused mental math game. Choose a level, pick a mode, and beat your personal best.">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>MATH RUSH — Think Fast. Calculate Faster.</title>
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      try {
+        var raw = localStorage.getItem('mathrush.v1');
+        var theme = raw ? (JSON.parse(raw).settings || {}).theme : 'system';
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308152b'/%3E%3Cpath d='M36 8 18 36h13l-3 20 18-28H33l3-20Z' fill='%23f97316'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite: keeps the app dependency-free and offline-friendly. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 2-1 3-2 4 0-3-2-6-4-8 0 4-4 6-4 11 0 4 3 7 7 7Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m4 3 7 17 2.5-6.5L20 11 4 3Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.6 1.4L7 16l-1.4.6L5 18l-.6-1.4L3 16l1.4-.6L5 14Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-bolt-small" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="brand" type="button" data-nav="home" aria-label="MATH RUSH home">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <span class="brand-text">MATH<span>RUSH</span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" type="button" data-nav="home">Home</button>
+        <button class="nav-link" type="button" data-nav="setup">Play</button>
+        <button class="nav-link" type="button" data-nav="history">Progress</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-sound-toggle" type="button" aria-pressed="true" aria-label="Mute sound effects">
+          <svg class="icon sound-on" aria-hidden="true"><use href="#i-volume"/></svg>
+          <svg class="icon sound-off" aria-hidden="true" hidden><use href="#i-volume-off"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon" id="themeIconMoon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon" id="themeIconSun" aria-hidden="true" hidden><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ LANDING ============================ -->
+    <section class="screen" id="screen-home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> Mental math at game speed</span>
+          <h1 id="home-title" data-screen-focus>Think fast.<br><span class="text-gradient">Calculate faster.</span></h1>
+          <p class="hero-lead">
+            A focused arithmetic trainer built for speed, accuracy, and concentration.
+            Every run generates fresh questions, so there is always a new combination to solve.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-action="play">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+              Play Now
+            </button>
+            <button class="btn btn-ghost btn-lg" type="button" data-action="how-to">
+              <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+              How to play
+            </button>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Random every run</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 4 challenge levels</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Local high scores</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-head">
+              <span class="chip chip-orange">Level 1.1 · Two-Step</span>
+              <span class="preview-timer"><svg class="icon"><use href="#i-timer"/></svg> 0:12</span>
+            </div>
+            <div class="preview-equation is-multi">(4 <span>+</span> 5) <span>×</span> 3 <span>=</span> <span class="qmark">?</span></div>
+            <div class="preview-input">
+              <span class="preview-input-box">27</span>
+              <span class="preview-enter">Enter</span>
+            </div>
+            <div class="preview-foot">
+              <span class="streak-chip"><svg class="icon"><use href="#i-flame"/></svg> 5 streak</span>
+              <span class="preview-score">+120 pts</span>
+            </div>
+          </div>
+          <div class="float-card float-streak"><svg class="icon"><use href="#i-flame"/></svg><strong>×5</strong><span>Combo</span></div>
+          <div class="float-card float-best"><svg class="icon"><use href="#i-trophy"/></svg><strong id="previewBest">—</strong><span>Personal best</span></div>
+          <div class="float-symbol sym-1">+</div>
+          <div class="float-symbol sym-2">×</div>
+          <div class="float-symbol sym-3">÷</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Choose your difficulty</span>
+          <h2>Four levels. One goal.</h2>
+        </div>
+        <p>Every question has its own timer: race the 5-second units sprint, step up to two-step questions, then build speed with tens and master hundreds.</p>
+      </div>
+
+      <div class="level-grid">
+        <button class="level-card" type="button" data-level="1">
+          <span class="level-top"><span class="level-number">01</span><span class="chip chip-soft">5 sec</span></span>
+          <span class="level-name">Units</span>
+          <span class="level-range">Numbers 1–9</span>
+          <span class="level-ops">+ − × ÷</span>
+          <span class="level-mode">Short answer · 5s / question</span>
+          <span class="level-cta">Play level 1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="level-card is-combo" type="button" data-level="1.1">
+          <span class="level-top"><span class="level-number">01.1</span><span class="chip chip-orange">15 sec</span></span>
+          <span class="level-name">Two-Step</span>
+          <span class="level-range">Two operations · 1–9</span>
+          <span class="level-ops">( a op b ) op c</span>
+          <span class="level-mode">Short answer · 15s / question</span>
+          <span class="level-cta">Play level 1.1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="level-card" type="button" data-level="2">
+          <span class="level-top"><span class="level-number">02</span><span class="chip chip-soft">20 sec</span></span>
+          <span class="level-name">Tens</span>
+          <span class="level-range">Numbers 10–99</span>
+          <span class="level-ops">+ − × ÷</span>
+          <span class="level-mode">Short answer · 20s / question</span>
+          <span class="level-cta">Play level 2 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="level-card" type="button" data-level="3">
+          <span class="level-top"><span class="level-number">03</span><span class="chip chip-soft">20 sec</span></span>
+          <span class="level-name">Hundreds</span>
+          <span class="level-range">Numbers 100–999</span>
+          <span class="level-ops">+ − × ÷</span>
+          <span class="level-mode">Choice or short answer · 20s / question</span>
+          <span class="level-cta">Play level 3 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature">
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+          <h3>Always fresh</h3>
+          <p>Dynamic questions with valid answers, sensible distractors, and no repeated combinations.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
+          <h3>Streak bonuses</h3>
+          <p>Chain correct answers to earn extra points and keep your combo alive.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <h3>Track your best</h3>
+          <p>Scores are separated by level and mode, so every personal best is a fair comparison.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h3>Local-first</h3>
+          <p>No account, no backend. Your progress stays inside this browser.</p>
+        </div>
+      </div>
+
+      <div class="home-cta">
+        <div>
+          <span class="eyebrow eyebrow-light">Ready when you are</span>
+          <h2>Ready to beat your best?</h2>
+          <p id="homeRunsNote">Your progress is stored locally in this browser.</p>
+        </div>
+        <button class="btn btn-light btn-lg" type="button" data-action="play">
+          Start a run <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================= SETUP ============================= -->
+    <section class="screen" id="screen-setup" hidden aria-labelledby="setup-title">
+      <div class="page-head">
+        <button class="btn btn-back" type="button" data-nav="home" aria-label="Back to home">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <div>
+          <span class="eyebrow">Game setup</span>
+          <h1 id="setup-title" data-screen-focus>Build your run</h1>
+          <p>Pick a level, choose how you want to answer, and select the operations you want to train.</p>
+        </div>
+      </div>
+
+      <div class="setup-layout">
+        <div class="setup-main">
+          <fieldset class="setup-block">
+            <legend><span class="step-num">01</span> Difficulty</legend>
+            <div class="choice-grid level-choice-grid">
+              <label class="choice-card">
+                <input type="radio" name="level" value="1" checked>
+                <span class="choice-inner">
+                  <span class="choice-top"><span class="choice-index">01</span><span class="chip chip-soft">5 sec</span></span>
+                  <strong class="choice-title">Units</strong>
+                  <span class="choice-desc">Numbers 1–9</span>
+                  <span class="choice-ops">+ − × ÷</span>
+                  <span class="choice-mode">Short answer only · 5s / question</span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+              <label class="choice-card is-combo">
+                <input type="radio" name="level" value="1.1">
+                <span class="choice-inner">
+                  <span class="choice-top"><span class="choice-index">01.1</span><span class="chip chip-orange">15 sec</span></span>
+                  <strong class="choice-title">Two-Step</strong>
+                  <span class="choice-desc">Two operations · 1–9</span>
+                  <span class="choice-ops">( a op b ) op c</span>
+                  <span class="choice-mode">Short answer only · 15s / question</span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="level" value="2">
+                <span class="choice-inner">
+                  <span class="choice-top"><span class="choice-index">02</span><span class="chip chip-soft">20 sec</span></span>
+                  <strong class="choice-title">Tens</strong>
+                  <span class="choice-desc">Numbers 10–99</span>
+                  <span class="choice-ops">+ − × ÷</span>
+                  <span class="choice-mode">Short answer only · 20s / question</span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="level" value="3">
+                <span class="choice-inner">
+                  <span class="choice-top"><span class="choice-index">03</span><span class="chip chip-soft">20 sec</span></span>
+                  <strong class="choice-title">Hundreds</strong>
+                  <span class="choice-desc">Numbers 100–999</span>
+                  <span class="choice-ops">+ − × ÷</span>
+                  <span class="choice-mode">Choice or short answer · 20s / question</span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="setup-block">
+            <legend><span class="step-num">02</span> Game mode</legend>
+            <div class="choice-grid mode-choice-grid">
+              <label class="choice-card mode-choice">
+                <input type="radio" name="mode" value="mc">
+                <span class="choice-inner">
+                  <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg></span>
+                  <span class="mode-copy"><strong>Multiple choice</strong><span>Four options. Pick the right one.</span></span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+              <label class="choice-card mode-choice">
+                <input type="radio" name="mode" value="input" checked>
+                <span class="choice-inner">
+                  <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+                  <span class="mode-copy"><strong>Short answer</strong><span>Type the answer and press Enter.</span></span>
+                  <span class="choice-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </span>
+              </label>
+            </div>
+            <p class="mode-lock-note" id="modeLockNote" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+              Levels 1, 1.1, and 2 use short answer only. Multiple choice is available in level 3.
+            </p>
+          </fieldset>
+
+          <fieldset class="setup-block">
+            <legend><span class="step-num">03</span> Operations</legend>
+            <div class="ops-head">
+              <p>Select at least one operation.</p>
+              <button class="text-btn" id="selectAllOps" type="button">Clear all</button>
+            </div>
+            <div class="op-grid" id="opGrid">
+              <label class="op-chip">
+                <input type="checkbox" name="op" value="add" checked>
+                <span class="op-inner"><span class="op-symbol">+</span><span><strong>Addition</strong><small>Sum</small></span></span>
+              </label>
+              <label class="op-chip">
+                <input type="checkbox" name="op" value="sub" checked>
+                <span class="op-inner"><span class="op-symbol">−</span><span><strong>Subtraction</strong><small>Difference</small></span></span>
+              </label>
+              <label class="op-chip">
+                <input type="checkbox" name="op" value="mul" checked>
+                <span class="op-inner"><span class="op-symbol">×</span><span><strong>Multiplication</strong><small>Product</small></span></span>
+              </label>
+              <label class="op-chip">
+                <input type="checkbox" name="op" value="div" checked>
+                <span class="op-inner"><span class="op-symbol">÷</span><span><strong>Division</strong><small>Quotient</small></span></span>
+              </label>
+            </div>
+            <p class="field-error" id="opsError" hidden>Select at least one operation to start.</p>
+          </fieldset>
+
+          <div class="setup-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Your scores and history are saved in this browser only.</div>
+        </div>
+
+        <aside class="setup-summary">
+          <div class="summary-card">
+            <span class="eyebrow">Your run</span>
+            <div class="summary-rows">
+              <div><span>Level</span><strong id="summaryLevel">1 · Units</strong></div>
+              <div><span>Time</span><strong id="summaryTime">5 seconds per question</strong></div>
+              <div><span>Mode</span><strong id="summaryMode">Short answer</strong></div>
+              <div><span>Operations</span><strong id="summaryOps">+ − × ÷</strong></div>
+            </div>
+            <div class="summary-best">
+              <span class="summary-best-label"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Personal best</span>
+              <strong id="summaryBest">—</strong>
+              <span id="summaryBestMeta">No record for this setup yet</span>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="startGameBtn" type="button">
+              Start game <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="summary-hint">A 3–2–1 countdown starts the timer.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================ GAMEPLAY =========================== -->
+    <section class="screen screen-game" id="screen-game" hidden aria-label="Gameplay">
+      <div class="game-shell">
+        <div class="game-topbar">
+          <button class="icon-btn icon-btn-quiet" id="gameExitBtn" type="button" aria-label="End run">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+          <div class="game-config">
+            <span class="chip chip-blue" id="gameLevelChip">Level 1 · Units</span>
+            <span class="game-mode" id="gameModeChip">Short answer</span>
+          </div>
+          <button class="icon-btn icon-btn-quiet js-sound-toggle" type="button" aria-pressed="true" aria-label="Mute sound effects">
+            <svg class="icon sound-on" aria-hidden="true"><use href="#i-volume"/></svg>
+            <svg class="icon sound-off" aria-hidden="true" hidden><use href="#i-volume-off"/></svg>
+          </button>
+        </div>
+
+        <div class="hud">
+          <div class="hud-card hud-timer" id="timerCard">
+            <span class="hud-label"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg> Question time</span>
+            <strong id="timerText">5</strong><span class="hud-unit">sec</span>
+          </div>
+          <div class="hud-card hud-score">
+            <span class="hud-label">Score</span>
+            <strong id="scoreText">0</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Question</span>
+            <strong id="questionNumber">1</strong>
+          </div>
+          <div class="hud-card hud-streak" id="streakCard">
+            <span class="hud-label"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Streak</span>
+            <strong id="streakText">0</strong>
+          </div>
+        </div>
+
+        <div class="time-track" id="timeTrack" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="time-fill" id="timeFill"></div>
+        </div>
+
+        <div class="game-stage">
+          <div class="question-card" id="questionCard">
+            <div class="question-meta" id="questionMeta">Level 1 · Units · Addition</div>
+            <h1 class="equation" id="equation">1 + 1 = ?</h1>
+            <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+            <div class="answer-area">
+              <div class="options-grid" id="optionsGrid"></div>
+              <form class="answer-form" id="answerForm" hidden novalidate>
+                <label class="sr-only" for="answerInput">Your answer</label>
+                <div class="input-wrap">
+                  <input id="answerInput" type="text" inputmode="numeric" autocomplete="off" placeholder="Type answer" maxlength="6" aria-describedby="answerHint">
+                  <button type="submit" class="btn btn-primary" id="submitAnswerBtn">Submit</button>
+                </div>
+                <p class="answer-hint" id="answerHint">Press Enter to submit</p>
+              </form>
+            </div>
+          </div>
+
+          <div class="streak-meter" id="streakMeter">
+            <span class="streak-meter-label"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Streak bonus</span>
+            <div class="streak-dots" id="streakDots"><span></span><span></span><span></span></div>
+            <span class="streak-meter-copy" id="streakHint">3 more for +5</span>
+          </div>
+        </div>
+      </div>
+      <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+      <div class="sr-only" id="timerAnnounce" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================ RESULTS =========================== -->
+    <section class="screen" id="screen-results" hidden aria-labelledby="results-title">
+      <div class="results-hero">
+        <span class="eyebrow" id="resultKicker">Run complete</span>
+        <h1 id="results-title" data-screen-focus>Time's up!</h1>
+        <p id="resultSubtitle">Level 1 · Units · Short answer · 5s per question</p>
+        <div class="final-score-wrap">
+          <span class="final-score-label">Final score</span>
+          <strong class="final-score" id="finalScore">0</strong>
+          <span class="new-record" id="newRecordBadge" hidden><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> New personal best</span>
+        </div>
+      </div>
+
+      <div class="results-layout">
+        <div class="result-stats" id="resultStats"></div>
+        <aside class="result-side">
+          <div class="result-best-card">
+            <span class="eyebrow">Personal best</span>
+            <strong id="resultBest">—</strong>
+            <p id="resultBestNote">No previous record for this setup.</p>
+          </div>
+          <div class="result-recent">
+            <span class="eyebrow">Recent runs</span>
+            <div id="resultRecent" class="mini-history"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="playAgainBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Play again</button>
+        <button class="btn btn-ghost" id="changeSetupBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Change setup</button>
+        <button class="btn btn-ghost" id="resultsHomeBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Home</button>
+      </div>
+    </section>
+
+    <!-- ============================ HISTORY =========================== -->
+    <section class="screen" id="screen-history" hidden aria-labelledby="history-title">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Your progress</span>
+          <h1 id="history-title" data-screen-focus>Local stats</h1>
+          <p>Personal bests, score trends, and every run saved in this browser.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-action="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Play a run</button>
+      </div>
+
+      <div class="overall-stats" id="overallStats"></div>
+
+      <div class="section-head compact">
+        <div>
+          <span class="eyebrow">Hall of fame</span>
+          <h2>Personal bests</h2>
+        </div>
+        <p>Separated by level and mode for a fair comparison.</p>
+      </div>
+      <div class="bests-grid" id="bestsGrid"></div>
+
+      <div class="progress-grid">
+        <div class="chart-card">
+          <div class="card-head">
+            <h3>Last 10 runs</h3>
+            <span class="card-kicker">Score</span>
+          </div>
+          <div class="bar-chart" id="scoreChart"></div>
+        </div>
+
+        <div class="history-card">
+          <div class="card-head">
+            <h3>Run history</h3>
+            <div class="history-filters">
+              <select id="historyFilterLevel" aria-label="Filter history by level">
+                <option value="all">All levels</option>
+                <option value="1">Level 1</option>
+                <option value="1.1">Level 1.1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+              </select>
+              <select id="historyFilterMode" aria-label="Filter history by mode">
+                <option value="all">All modes</option>
+                <option value="mc">Multiple choice</option>
+                <option value="input">Short answer</option>
+              </select>
+            </div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+
+      <div class="history-footer">
+        <button class="text-btn text-danger" id="clearHistoryBtn" type="button">Clear all local data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand brand-small">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <span class="brand-text">MATH<span>RUSH</span></span>
+      </div>
+      <p>Built for focused practice. Your data never leaves this browser.</p>
+      <p>© 2026 MATH RUSH</p>
+    </div>
+  </footer>
+
+  <!-- Countdown overlay -->
+  <div class="countdown-overlay" id="countdownOverlay" hidden>
+    <div class="countdown-inner" role="status" aria-live="assertive">
+      <span class="countdown-label" id="countdownLabel">Get ready</span>
+      <strong class="countdown-number" id="countdownNumber">3</strong>
+      <span class="countdown-sub">Focus. Breathe. Calculate.</span>
+    </div>
+  </div>
+
+  <!-- Reusable modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <h2 id="modalTitle">Dialog</h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
