@@ -1,0 +1,28 @@
+# Render Blueprint for MATH RUSH.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# MATH RUSH is a dependency-free static site: there is no build step, no
+# server process, and no assets to download. Render simply publishes the
+# repository root, so `index.html`, `script.js`, and `style.css` are served
+# as-is.
+services:
+  - type: web
+    name: math-rush
+    runtime: static
+    # Publish the repository root. Render needs index.html at this path.
+    staticPublishPath: ./
+    headers:
+      # Always revalidate so a fresh deploy is visible immediately and no
+      # visitor keeps an old index.html, script.js, or style.css.
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

@@ -19,6 +19,30 @@ python -m http.server 8765
 
 Then open <http://localhost:8765/>.
 
+## Deploy to Render
+
+MATH RUSH is a static site with **no build step** and **no server process**, so it
+can be deployed on Render's free static hosting.
+
+**Option 1 — Blueprint (recommended)**
+
+1. Push this repository to GitHub.
+2. In the Render Dashboard, choose **New → Blueprint**.
+3. Connect the repository. Render detects `render.yaml` automatically.
+4. Click **Apply**. Render publishes the repository root and gives you a
+   `https://<service-name>.onrender.com` URL.
+
+**Option 2 — manual static site**
+
+1. In the Render Dashboard, choose **New → Static Site**.
+2. Connect the repository and branch (`main`).
+3. Leave **Build Command** empty.
+4. Set **Publish Directory** to `.`.
+5. Click **Create Static Site**.
+
+Every push to `main` redeploys the site automatically. No environment
+variables, database, or persistent disk are required.
+
 ## How to play
 
 1. Choose a level. Levels 1, 1.1, and 2 are short-answer only; level 3 also
@@ -100,6 +124,7 @@ math-rush/
 ├── index.html   Markup, screens, icon sprite
 ├── style.css    Design system, layout, animations, dark mode
 ├── script.js    Storage, generator, game engine, results, stats
+├── render.yaml  Render Blueprint (static site, no build step)
 └── README.md
 ```
 
