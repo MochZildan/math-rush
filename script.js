@@ -36,7 +36,7 @@
     },
     '1.1': {
       level: 1.1,
-      name: 'Two-Step',
+      name: 'Two-step',
       rangeLabel: 'Two operations · 1–9',
       min: 1,
       max: 9,
@@ -460,17 +460,18 @@
     openModal({
       title: 'How to play',
       body: `
-        <p>Pick a level and a mode, then solve as many questions as you can before the timer runs out.</p>
+        <p>Pick a level, then answer before each question's clock runs out.</p>
         <ul>
           <li><strong>+10 points</strong> for every correct answer.</li>
           <li><strong>Streak bonus:</strong> +5 at 3 in a row, +10 at 6, and +15 at 9 or more.</li>
+          <li><strong>Wrong answer:</strong> scores 0 and resets the streak. The run continues.</li>
           <li><strong>Multiple choice:</strong> click an option, or press 1–4 / A–D. Available in level 3.</li>
           <li><strong>Short answer:</strong> type the number and press Enter.</li>
-          <li><strong>Per-question timer:</strong> Units 5s, Two-Step 15s, Tens 20s, Hundreds 20s. If a question's timer reaches zero, the run ends.</li>
+          <li><strong>Per-question timer:</strong> Units 5s, Two-step 15s, Tens 20s, Hundreds 20s. A timeout ends the run.</li>
         </ul>
         <p>Your best scores and run history stay in this browser.</p>
       `,
-      actions: [{ label: 'Got it', variant: 'primary', onClick: closeModal }]
+      actions: [{ label: 'Close', variant: 'primary', onClick: closeModal }]
     });
   }
 
@@ -690,7 +691,7 @@
     const note = $('#homeRunsNote');
     if (note) {
       if (store.stats.games === 0) {
-        note.textContent = 'Your progress is stored locally in this browser.';
+        note.textContent = 'No runs yet.';
       } else {
         note.textContent = `${formatNumber(store.stats.games)} run${
           store.stats.games === 1 ? '' : 's'
@@ -1117,7 +1118,7 @@
       numberElement.classList.remove('is-pop');
       void numberElement.offsetWidth;
       numberElement.classList.add('is-pop');
-      labelElement.textContent = value === 'GO' ? 'Calculate!' : 'Get ready';
+      labelElement.textContent = value === 'GO' ? 'Calculate' : 'Get ready';
 
       if (value === 'GO') playGo();
       else playTick();
@@ -1439,9 +1440,9 @@
 
     const text = document.createElement('span');
     if (isCorrect) {
-      text.textContent = bonus > 0 ? `Correct! +${points} (${bonus} streak bonus)` : `Correct! +${points}`;
+      text.textContent = bonus > 0 ? `Correct +${points} (${bonus} streak bonus)` : `Correct +${points}`;
     } else {
-      text.textContent = `Not quite — the answer was ${game.current.answer}.`;
+      text.textContent = `Not quite. The answer was ${game.current.answer}.`;
     }
 
     feedback.append(svg, text);
@@ -1608,10 +1609,10 @@
     const level = LEVELS[result.level];
     const mode = MODES[result.mode];
 
-    $('#resultKicker').textContent = result.completed ? 'Run complete' : 'Run ended';
+    $('#resultKicker').textContent = `Level ${result.level} · ${level.name}`;
     $('#results-title').textContent =
-      result.reason === 'timeout' ? "Time's up!" : result.reason === 'quit' ? 'Run ended early' : 'Run complete';
-    $('#resultSubtitle').textContent = `Level ${result.level} · ${level.name} · ${mode.name} · ${result.duration}s per question`;
+      result.reason === 'timeout' ? "Time's up" : result.reason === 'quit' ? 'Run ended early' : 'Run complete';
+    $('#resultSubtitle').textContent = `${mode.name} · ${result.duration}s per question`;
     $('#newRecordBadge').hidden = !record.isNewBest;
 
     const stats = [
@@ -1633,8 +1634,7 @@
       const card = document.createElement('div');
       card.className = `stat-card stat-${stat.tone}`;
       card.innerHTML = `
-        <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#${stat.icon}"/></svg></span>
-        <span class="stat-label">${stat.label}</span>
+        <span class="stat-label"><svg class="icon" aria-hidden="true"><use href="#${stat.icon}"/></svg>${stat.label}</span>
         <strong>${stat.value}</strong>
       `;
       statsContainer.append(card);
@@ -1794,9 +1794,10 @@
     if (!container) return;
     const entries = store.history.slice(0, 10).reverse();
     container.innerHTML = '';
+    container.classList.toggle('is-empty', entries.length === 0);
 
     if (entries.length === 0) {
-      container.innerHTML = '<p class="empty-note">Play a run to see your score trend.</p>';
+      container.innerHTML = '<p class="empty-note">Start a run to see your score trend.</p>';
       return;
     }
 
@@ -1843,7 +1844,7 @@
       const noRunsAtAll = store.history.length === 0;
       container.innerHTML = `
         <div class="empty-state">
-          <p>${noRunsAtAll ? 'No runs yet. Play your first run to start tracking.' : 'No runs match this filter yet.'}</p>
+          <p>${noRunsAtAll ? 'No runs yet.' : 'No runs match this filter.'}</p>
           <button class="btn btn-ghost" type="button" data-action="play">Start a run</button>
         </div>
       `;

@@ -48,7 +48,7 @@ variables, database, or persistent disk are required.
 1. Choose a level. Levels 1, 1.1, and 2 are short-answer only; level 3 also
    lets you pick a mode.
 2. Pick at least one operation.
-3. Press **Start game** and wait for the 3–2–1 countdown.
+3. Press **Start run** and wait for the 3-2-1 countdown.
 4. Answer each question before its own timer reaches zero. The run ends on the
    first timeout.
 
@@ -127,6 +127,12 @@ math-rush/
 ├── render.yaml  Render Blueprint (static site, no build step)
 └── README.md
 ```
+
+## Design
+
+The interface uses one direction: an exam sheet on a desk, with a stopwatch. Warm paper surfaces, near-black ink, one ink-blue accent, and red only for wrong answers and timeouts. Numbers use tabular figures so a counting score does not shift. No webfonts, images, gradients, or glows.
+
+The design pass followed [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. Interface copy was edited with the no-ai-slop rules.
 
 ## Notes
 
