@@ -1352,17 +1352,25 @@ body.game-active {
 }
 
 .screen-game {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 920px;
+  min-height: 100vh;
+  min-height: 100svh;
   padding: 24px 24px 40px;
 }
 
 .game-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   width: 100%;
 }
 
 .game-topbar {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -1391,6 +1399,8 @@ body.game-active {
 
 .hud {
   display: grid;
+  flex: none;
+  margin-top: auto;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -1462,8 +1472,10 @@ body.game-active {
 }
 
 .time-track {
+  flex: none;
   height: 4px;
   margin-top: 12px;
+  margin-bottom: 20px;
   border-radius: 2px;
   background: var(--surface-3);
   overflow: hidden;
@@ -1486,7 +1498,7 @@ body.game-active {
 }
 
 .game-stage {
-  margin-top: 20px;
+  margin-bottom: auto;
 }
 
 .question-card {
