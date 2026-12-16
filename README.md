@@ -130,7 +130,7 @@ math-rush/
 
 ## Design
 
-The interface uses one direction: a Swiss worksheet, printed and pinned to the desk. Square corners, 2 px ink rules on every surface, hard offset shadow blocks instead of soft shadows, bold grotesque headings, and monospace labels and figures. Warm paper in light mode, near-black in dark mode. One ink-blue accent, and red only for wrong answers and timeouts. Numbers use tabular figures so a counting score does not shift. No webfonts, images, gradients, or glows.
+The interface uses one direction: a Swiss worksheet, printed and pinned to the desk. Square corners, 2 px ink rules on every surface, hard offset shadow blocks instead of soft shadows, bold grotesque headings, and monospace labels and figures. Warm paper in light mode, near-black in dark mode. One industrial rust-orange accent (hazard signage, not decoration), and red only for wrong answers and timeouts. Numbers use tabular figures so a counting score does not shift. No webfonts, images, gradients, or glows.
 
 The style direction was chosen with the ui-ux-pro-max design-system search; the earlier exam-sheet pass followed [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. Interface copy was edited with the no-ai-slop rules.
 

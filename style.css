@@ -25,12 +25,12 @@
   --edge: 2px solid var(--ink);
   --rule: 1px solid var(--ink);
 
-  /* One accent, plus semantics */
-  --accent: #1d4ed8;
-  --accent-soft: rgba(29, 78, 216, 0.08);
+  /* One industrial accent, plus semantics */
+  --accent: #b23c0b;
+  --accent-soft: rgba(178, 60, 11, 0.1);
   --green: #15803d;
   --red: #b42318;
-  --amber: #b45309;
+  --amber: #a16207;
 
   /* Inverted panel */
   --panel-bg: #16120d;
@@ -74,11 +74,11 @@
   --edge: 2px solid var(--ink);
   --rule: 1px solid var(--ink);
 
-  --accent: #8fb0ff;
-  --accent-soft: rgba(143, 176, 255, 0.1);
+  --accent: #ff9357;
+  --accent-soft: rgba(255, 147, 87, 0.12);
   --green: #5ecf92;
   --red: #ff8d85;
-  --amber: #e8b072;
+  --amber: #ffd400;
 
   --panel-bg: #241f18;
   --panel-fg: #efe9de;
