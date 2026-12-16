@@ -8,20 +8,22 @@
    1. Tokens
    -------------------------------------------------------------------------- */
 :root {
-  /* Warm paper ramp */
-  --bg: #f7f4ee;
-  --surface: #fdfbf7;
-  --surface-2: #f1ece2;
-  --surface-3: #e9e2d4;
+  /* Warm paper ramp, pushed toward higher contrast */
+  --bg: #f1ede4;
+  --surface: #faf7f1;
+  --surface-2: #e7e1d4;
+  --surface-3: #d9d2c2;
 
-  /* Three text roles */
-  --ink: #1f1b16;
-  --ink-2: #5e554a;
-  --ink-3: #7b7266;
+  /* Three text roles, near-black ink */
+  --ink: #16120d;
+  --ink-2: #4a443a;
+  --ink-3: #676054;
 
-  /* Hairlines */
-  --line: rgba(31, 27, 22, 0.12);
-  --line-strong: rgba(31, 27, 22, 0.24);
+  /* Hard edges: 2px rules for surfaces, 1px rules inside them */
+  --line: #16120d;
+  --line-strong: #16120d;
+  --edge: 2px solid var(--ink);
+  --rule: 1px solid var(--ink);
 
   /* One accent, plus semantics */
   --accent: #1d4ed8;
@@ -31,18 +33,22 @@
   --amber: #b45309;
 
   /* Inverted panel */
-  --panel-bg: #1f1b16;
-  --panel-fg: #f7f4ee;
-  --panel-muted: rgba(247, 244, 238, 0.66);
+  --panel-bg: #16120d;
+  --panel-fg: #f1ede4;
+  --panel-muted: rgba(241, 237, 228, 0.66);
 
-  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.06);
-  --shadow-md: 0 8px 24px rgba(31, 27, 22, 0.07);
+  /* Flat: no soft shadows, only hard offset blocks */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --offset: 4px 4px 0 var(--ink);
+  --offset-lg: 6px 6px 0 var(--ink);
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 16px;
+  /* Square corners */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
   --header-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,17 +60,19 @@
 }
 
 [data-theme="dark"] {
-  --bg: #14120f;
-  --surface: #1a1814;
-  --surface-2: #231f1a;
-  --surface-3: #2c2721;
+  --bg: #12100c;
+  --surface: #191611;
+  --surface-2: #241f18;
+  --surface-3: #2f2820;
 
   --ink: #efe9de;
   --ink-2: #b3a99b;
   --ink-3: #8d8375;
 
-  --line: rgba(239, 233, 222, 0.1);
-  --line-strong: rgba(239, 233, 222, 0.22);
+  --line: #efe9de;
+  --line-strong: #efe9de;
+  --edge: 2px solid var(--ink);
+  --rule: 1px solid var(--ink);
 
   --accent: #8fb0ff;
   --accent-soft: rgba(143, 176, 255, 0.1);
@@ -72,12 +80,14 @@
   --red: #ff8d85;
   --amber: #e8b072;
 
-  --panel-bg: #231f1a;
+  --panel-bg: #241f18;
   --panel-fg: #efe9de;
   --panel-muted: rgba(239, 233, 222, 0.62);
 
   --shadow-sm: none;
-  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --shadow-md: none;
+  --offset: 4px 4px 0 var(--surface-3);
+  --offset-lg: 6px 6px 0 var(--surface-3);
 
   color-scheme: dark;
 }
@@ -307,17 +317,17 @@ svg {
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid transparent;
+  border: var(--edge);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 140ms var(--ease), border-color 140ms var(--ease),
-    color 140ms var(--ease), transform 140ms var(--ease);
+    color 140ms var(--ease), transform 140ms var(--ease), box-shadow 140ms var(--ease);
 }
 
 .btn:active {
@@ -344,11 +354,19 @@ svg {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+  box-shadow: var(--offset);
 }
 
 .btn-primary:hover {
   background: #000;
   border-color: #000;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
 [data-theme="dark"] .btn-primary {
@@ -360,6 +378,11 @@ svg {
 [data-theme="dark"] .btn-primary:hover {
   background: #fff;
   border-color: #fff;
+}
+
+[data-theme="dark"] .btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
 .btn-ghost {
@@ -374,9 +397,9 @@ svg {
 }
 
 .btn-light {
-  background: var(--bg);
-  border-color: var(--bg);
-  color: #1f1b16;
+  background: #f1ede4;
+  border-color: #f1ede4;
+  color: #16120d;
 }
 
 .btn-light:hover {
@@ -415,7 +438,7 @@ svg {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink-2);
@@ -590,7 +613,7 @@ main {
   align-items: flex-start;
   gap: 16px;
   padding: 8px 0 32px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
 }
 
 .page-head > div {
@@ -599,7 +622,7 @@ main {
 
 .page-head h1 {
   font-size: 32px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -632,7 +655,7 @@ main {
 .section-head h2 {
   margin-top: 4px;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -663,7 +686,7 @@ main {
 .hero h1 {
   max-width: 16ch;
   font-size: clamp(40px, 4.8vw, 60px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.03em;
 }
@@ -691,7 +714,7 @@ main {
 
 .hero-meta strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .meta-sep {
@@ -708,7 +731,7 @@ main {
 .sheet {
   width: min(100%, 440px);
   padding: 28px 28px 24px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-md);
@@ -720,7 +743,7 @@ main {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-3);
@@ -741,7 +764,7 @@ main {
   padding: 28px 0 20px;
   border-bottom: 1px solid var(--line-strong);
   font-size: clamp(26px, 3vw, 32px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -787,7 +810,7 @@ main {
   flex-direction: column;
   min-height: 212px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
@@ -817,14 +840,14 @@ main {
 }
 
 .level-number {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink-3);
 }
 
 .level-name {
   margin-top: 16px;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 24px;
   letter-spacing: -0.01em;
 }
@@ -858,7 +881,7 @@ main {
   padding-top: 20px;
   color: var(--ink);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .level-cta .icon {
@@ -877,7 +900,7 @@ main {
   gap: 32px;
   margin-top: 72px;
   padding-top: 32px;
-  border-top: 1px solid var(--line);
+  border-top: var(--rule);
 }
 
 .feature-icon {
@@ -888,7 +911,7 @@ main {
 .feature h3 {
   margin-top: 12px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -919,7 +942,7 @@ main {
 .home-cta h2 {
   margin-top: 4px;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -955,7 +978,7 @@ main {
   padding: 0;
   margin-bottom: 12px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -991,7 +1014,7 @@ main {
   gap: 2px;
   height: 100%;
   padding: 16px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
   transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
@@ -1004,7 +1027,7 @@ main {
 .choice-card > input:checked + .choice-inner {
   border-color: var(--ink);
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  box-shadow: var(--offset);
 }
 
 .choice-card > input:focus-visible + .choice-inner {
@@ -1029,7 +1052,7 @@ main {
 .choice-title {
   margin-top: 8px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -1122,7 +1145,7 @@ main {
 
 .mode-copy strong {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -1189,7 +1212,7 @@ main {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-md);
   background: var(--surface);
   transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
@@ -1225,7 +1248,7 @@ main {
 .op-inner strong {
   display: block;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 20px;
 }
 
@@ -1264,7 +1287,7 @@ main {
   position: sticky;
   top: calc(var(--header-h) + 24px);
   padding: 20px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -1279,7 +1302,7 @@ main {
   justify-content: space-between;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
 }
 
 .summary-rows span {
@@ -1290,7 +1313,7 @@ main {
 .summary-rows strong {
   max-width: 64%;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 18px;
   text-align: right;
 }
@@ -1316,7 +1339,7 @@ main {
   display: block;
   margin-top: 4px;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -1387,7 +1410,7 @@ body.game-active {
 
 .game-level {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 18px;
 }
 
@@ -1402,7 +1425,7 @@ body.game-active {
   flex: none;
   margin-top: auto;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
   overflow: hidden;
@@ -1415,7 +1438,7 @@ body.game-active {
 }
 
 .hud-card + .hud-card {
-  border-left: 1px solid var(--line);
+  border-left: var(--edge);
 }
 
 .hud-label {
@@ -1423,8 +1446,11 @@ body.game-active {
   align-items: center;
   gap: 6px;
   color: var(--ink-3);
-  font-size: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
   line-height: 16px;
+  text-transform: uppercase;
 }
 
 .hud-label .icon {
@@ -1436,7 +1462,7 @@ body.game-active {
   display: inline-block;
   margin-top: 4px;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -1476,7 +1502,7 @@ body.game-active {
   height: 4px;
   margin-top: 12px;
   margin-bottom: 20px;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--surface-3);
   overflow: hidden;
 }
@@ -1503,10 +1529,10 @@ body.game-active {
 
 .question-card {
   padding: 40px 40px 32px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-xl);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--offset-lg);
   text-align: center;
 }
 
@@ -1532,7 +1558,7 @@ body.game-active {
   gap: 0.16em;
   margin-top: 16px;
   font-size: clamp(40px, 6.6vw, 64px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -1561,7 +1587,7 @@ body.game-active {
   justify-content: center;
   gap: 8px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .feedback:empty {
@@ -1655,7 +1681,7 @@ body.game-active {
   gap: 16px;
   height: 64px;
   padding: 0 20px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
@@ -1683,7 +1709,7 @@ body.game-active {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .option-btn.is-correct {
@@ -1763,14 +1789,14 @@ body.game-active {
    -------------------------------------------------------------------------- */
 .results-hero {
   padding: 32px 0 32px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
   text-align: center;
 }
 
 .results-hero h1 {
   margin-top: 8px;
   font-size: clamp(32px, 4.4vw, 44px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -1795,7 +1821,7 @@ body.game-active {
   display: block;
   margin-top: 4px;
   font-size: clamp(56px, 9vw, 88px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -1807,7 +1833,7 @@ body.game-active {
   margin-top: 8px;
   color: var(--accent);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .new-record .icon {
@@ -1843,7 +1869,7 @@ body.game-active {
 
 .stat-card {
   padding: 16px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -1866,7 +1892,7 @@ body.game-active {
   display: block;
   margin-top: 8px;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -1886,7 +1912,7 @@ body.game-active {
 
 .result-best-card {
   padding: 20px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -1895,7 +1921,7 @@ body.game-active {
   display: block;
   margin-top: 8px;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -1912,7 +1938,7 @@ body.game-active {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
   font-size: 12px;
   color: var(--ink-3);
 }
@@ -1923,7 +1949,7 @@ body.game-active {
 
 .mini-history-row strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .result-actions {
@@ -1947,7 +1973,7 @@ body.game-active {
 
 .overall-stat {
   padding: 16px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -1970,7 +1996,7 @@ body.game-active {
   display: block;
   margin-top: 8px;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -1982,7 +2008,7 @@ body.game-active {
 
 .best-card {
   padding: 16px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -2008,7 +2034,7 @@ body.game-active {
   display: block;
   margin-top: 8px;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 32px;
 }
 
@@ -2034,7 +2060,7 @@ body.game-active {
 .chart-card,
 .history-card {
   padding: 24px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-xl);
   background: var(--surface);
 }
@@ -2053,7 +2079,7 @@ body.game-active {
 
 .card-head h3 {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -2065,7 +2091,7 @@ body.game-active {
 .history-filters select {
   height: 32px;
   padding: 0 28px 0 8px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink-2);
@@ -2135,7 +2161,7 @@ body.game-active {
 .bar-fill {
   width: 100%;
   min-height: 2px;
-  border-radius: 2px 2px 0 0;
+  border-radius: 0;
   background: var(--accent);
 }
 
@@ -2157,7 +2183,7 @@ body.game-active {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 16px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule);
 }
 
 .history-row:last-child {
@@ -2173,7 +2199,7 @@ body.game-active {
 
 .history-date {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 18px;
 }
 
@@ -2186,7 +2212,7 @@ body.game-active {
 .history-score {
   color: var(--ink);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 20px;
   text-align: right;
 }
@@ -2229,7 +2255,7 @@ body.game-active {
    12. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
-  border-top: 1px solid var(--line);
+  border-top: var(--rule);
 }
 
 .footer-inner {
@@ -2281,7 +2307,7 @@ body.game-active {
 .countdown-number {
   margin-top: 8px;
   font-size: clamp(96px, 18vw, 152px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -2316,7 +2342,7 @@ body.game-active {
   position: relative;
   width: min(100%, 440px);
   padding: 24px;
-  border: 1px solid var(--line);
+  border: var(--edge);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-md);
@@ -2325,7 +2351,7 @@ body.game-active {
 .modal h2 {
   padding-right: 40px;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 28px;
   letter-spacing: -0.01em;
 }
@@ -2372,7 +2398,7 @@ body.game-active {
 
 .modal-body strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .modal-actions {
@@ -2729,11 +2755,11 @@ body.game-active {
 
   .hud-card:nth-child(3) {
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: var(--rule);
   }
 
   .hud-card:nth-child(4) {
-    border-top: 1px solid var(--line);
+    border-top: var(--rule);
   }
 
   .screen-game {
