@@ -32,6 +32,10 @@
   --red: #b42318;
   --amber: #a16207;
 
+  /* Hazard tape: hard-stop stripes, never a smooth blend */
+  --stripe-base: #16120d;
+  --hazard: repeating-linear-gradient(45deg, var(--accent) 0 10px, var(--stripe-base) 10px 20px);
+
   /* Inverted panel */
   --panel-bg: #16120d;
   --panel-fg: #f1ede4;
@@ -79,6 +83,8 @@
   --green: #5ecf92;
   --red: #ff8d85;
   --amber: #ffd400;
+
+  --stripe-base: #0b0906;
 
   --panel-bg: #241f18;
   --panel-fg: #efe9de;
@@ -506,6 +512,18 @@ svg {
   background: var(--bg);
   border-bottom: 1px solid transparent;
   transition: border-color 160ms var(--ease);
+}
+
+/* Hazard tape pinned to the top edge of the site */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--hazard);
+  pointer-events: none;
 }
 
 .site-header.is-scrolled {
@@ -1528,12 +1546,25 @@ body.game-active {
 }
 
 .question-card {
+  position: relative;
   padding: 40px 40px 32px;
   border: var(--edge);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--offset-lg);
   text-align: center;
+}
+
+/* Hazard tape along the top edge of the board */
+.question-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--hazard);
+  pointer-events: none;
 }
 
 .question-card.is-entering {
