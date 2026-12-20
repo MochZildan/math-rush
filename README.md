@@ -134,6 +134,24 @@ The interface uses one direction: a Swiss worksheet, printed and pinned to the d
 
 The style direction was chosen with the ui-ux-pro-max design-system search; the earlier exam-sheet pass followed [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. Interface copy was edited with the no-ai-slop rules.
 
+## Colour palette
+
+One neutral ramp plus four signal colours, each with exactly one job. Values
+live in `style.css` tokens; light and dark are listed together.
+
+| Role | Token | Light | Dark | Used for |
+| --- | --- | --- | --- | --- |
+| Paper | `--bg` / `--surface` | `#f1ede4` / `#faf7f1` | `#12100c` / `#191611` | Page and card backgrounds |
+| Ink | `--ink` | `#16120d` | `#efe9de` | Text, rules, offset shadows |
+| Caution (brand) | `--accent` | `#b23c0b` | `#ff9357` | Hazard tape, selections, streak heat, countdown |
+| Safe | `--green` | `#15803d` | `#5ecf92` | Correct answers, score pops, ample time |
+| Warning | `--amber` | `#a16207` | `#ffd400` | Half the clock spent, on bar and digits |
+| Danger | `--red` | `#b42318` | `#ff8d85` | Wrong answers, timeouts, critical time |
+
+The timer is a traffic light: green while time is ample, amber under half,
+red under the critical threshold. Rust never signals a game state; it is the
+brand colour only.
+
 ## Notes
 
 - Responsive down to 320 px wide.

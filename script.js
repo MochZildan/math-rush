@@ -1066,7 +1066,7 @@
     $('#scoreText').textContent = '0';
     $('#questionNumber').textContent = '1';
     $('#streakText').textContent = '0';
-    $('#timerCard').classList.remove('is-critical');
+    $('#timerCard').classList.remove('is-warning', 'is-critical');
     $('#streakCard').classList.remove('is-hot');
     $('#streakMeter').classList.remove('is-hot');
     $('#timeTrack').classList.remove('is-warning', 'is-critical');
@@ -1198,8 +1198,14 @@
       track.classList.toggle('is-critical', critical);
     }
 
-    if (timerCard) timerCard.classList.toggle('is-critical', critical);
-    if (timerText) timerText.classList.toggle('is-critical', critical);
+    if (timerCard) {
+      timerCard.classList.toggle('is-warning', warning);
+      timerCard.classList.toggle('is-critical', critical);
+    }
+    if (timerText) {
+      timerText.classList.toggle('is-warning', warning);
+      timerText.classList.toggle('is-critical', critical);
+    }
 
     if (seconds <= 10 && seconds > 0 && seconds !== game.lastAnnounced) {
       game.lastAnnounced = seconds;

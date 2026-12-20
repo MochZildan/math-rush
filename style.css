@@ -1,7 +1,9 @@
 /* ==========================================================================
    MATH RUSH — a timed worksheet
-   Direction: paper, ink, red pen, stopwatch.
-   One warm neutral ramp, one ink-blue accent, no gradients or glows.
+   Direction: paper, ink, hazard tape, stopwatch.
+   One warm neutral ramp, one rust brand accent, and four signal colours
+   with one job each: green safe, amber warning, red danger.
+   Full palette table lives in README "Colour palette".
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -25,7 +27,9 @@
   --edge: 2px solid var(--ink);
   --rule: 1px solid var(--ink);
 
-  /* One industrial accent, plus semantics */
+  /* Signal colours, one job each: accent = brand/caution (tape, selection,
+     streak), green = safe, amber = warning, red = danger. Documented in
+     README "Colour palette". */
   --accent: #b23c0b;
   --accent-soft: rgba(178, 60, 11, 0.1);
   --green: #15803d;
@@ -1490,6 +1494,10 @@ body.game-active {
   letter-spacing: -0.02em;
 }
 
+.hud-timer.is-warning strong {
+  color: var(--amber);
+}
+
 .hud-timer.is-critical strong {
   color: var(--red);
 }
@@ -1525,10 +1533,12 @@ body.game-active {
   overflow: hidden;
 }
 
+/* Traffic-light timer: safe green while time is ample, amber when low,
+   red when critical. The brand rust stays out of state signalling. */
 .time-fill {
   height: 100%;
   width: 100%;
-  background: var(--accent);
+  background: var(--green);
   transform-origin: left center;
   transition: background-color 160ms var(--ease);
 }
