@@ -23,6 +23,7 @@
   const STORAGE_KEY = 'mathrush.v1';
   const HISTORY_LIMIT = 50;
   const RECENT_LIMIT = 50;
+  const MISSED_LIMIT = 10;
 
   const LEVELS = {
     1: {
@@ -1051,6 +1052,7 @@
       answered: 0,
       correct: 0,
       wrong: 0,
+      missed: [],
       totalAnswerTime: 0,
       presented: 0,
       locked: true,
@@ -1357,6 +1359,24 @@
     if (submit) submit.disabled = !enabled;
   }
 
+  /** Plain-text expression for the mistake review, e.g. "(4 + 5) × 3". */
+  function questionText(question) {
+    if (!question) return '';
+    if (question.kind === 'multi') {
+      return `(${question.a} ${OPS[question.op1].symbol} ${question.b}) ${OPS[question.op2].symbol} ${question.c}`;
+    }
+    return `${question.a} ${OPS[question.op].symbol} ${question.b}`;
+  }
+
+  function recordMiss(question, given) {
+    if (!game || !question || game.missed.length >= MISSED_LIMIT) return;
+    game.missed.push({
+      text: questionText(question),
+      answer: question.answer,
+      given: given == null ? null : given
+    });
+  }
+
   function submitAnswer(rawValue) {
     if (!game || !game.active || game.phase !== 'playing' || game.locked || !game.current) return;
     const raw = String(rawValue == null ? '' : rawValue).trim();
@@ -1397,6 +1417,7 @@
       pulseElement($('#scoreText'));
     } else {
       game.wrong += 1;
+      recordMiss(game.current, value);
       game.streak = 0;
       playWrong();
       markAnswer(value, false);
@@ -1497,6 +1518,7 @@
     game.phase = 'finished';
     game.locked = true;
     clearGameTimers();
+    if (reason === 'timeout' && game.current) recordMiss(game.current, null);
     $('#countdownOverlay').hidden = true;
     closeModal();
     setControlsEnabled(false);
@@ -1522,6 +1544,7 @@
       avgTime: Math.round(avgTime * 10) / 10,
       bestStreak: game.bestStreak,
       completed: reason !== 'quit',
+      missed: game.missed.slice(0, MISSED_LIMIT),
       reason
     };
 
@@ -1660,9 +1683,47 @@
           : 'No previous record for this setup.';
     }
 
+    renderMissedReview(result);
     renderResultRecent(result);
     animateCount($('#finalScore'), result.score);
     renderHomeStats();
+  }
+
+  function renderMissedReview(result) {
+    const section = $('#resultMissed');
+    const list = $('#missedList');
+    const note = $('#missedNote');
+    if (!section || !list || !note) return;
+
+    const missed = Array.isArray(result.missed) ? result.missed : [];
+    section.hidden = missed.length === 0;
+    list.innerHTML = '';
+    if (missed.length === 0) return;
+
+    note.textContent = 'What this run answered wrong or left to the clock.';
+    missed.forEach((item) => {
+      const row = document.createElement('li');
+
+      const equation = document.createElement('span');
+      equation.className = 'missed-eq';
+      equation.textContent = item.text;
+
+      const you = document.createElement('span');
+      you.className = 'missed-you';
+      if (item.given == null) {
+        you.textContent = 'No answer';
+        you.classList.add('is-timeout');
+      } else {
+        you.textContent = `You: ${item.given}`;
+      }
+
+      const correct = document.createElement('span');
+      correct.className = 'missed-correct';
+      correct.textContent = `Correct: ${item.answer}`;
+
+      row.append(equation, you, correct);
+      list.append(row);
+    });
   }
 
   function renderResultRecent(result) {
@@ -2115,6 +2176,13 @@
       checks += 1;
       if (!condition) failures.push(message);
     };
+
+    // The mistake-review formatter must render expressions readably.
+    assert(questionText({ a: 4, b: 5, op: 'add' }) === '4 + 5', 'single question text');
+    assert(
+      questionText({ kind: 'multi', a: 4, b: 5, op1: 'add', op2: 'mul', c: 3 }) === '(4 + 5) × 3',
+      'multi question text'
+    );
 
     [1, 2, 3].forEach((level) => {
       const range = LEVELS[level];

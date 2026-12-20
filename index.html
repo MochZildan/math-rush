@@ -21,7 +21,7 @@
       }
     }());
   </script>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1b16'/%3E%3Cpath d='M22 22 42 42M42 22 22 42' stroke='%23f7f4ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -436,6 +436,14 @@
           </div>
         </aside>
       </div>
+
+      <section class="missed-review" id="resultMissed" hidden>
+        <div class="missed-head">
+          <h2>Missed questions</h2>
+          <p class="muted-note" id="missedNote"></p>
+        </div>
+        <ol class="missed-list" id="missedList"></ol>
+      </section>
     </section>
 
     <!-- ============================ HISTORY =========================== -->
@@ -529,6 +537,6 @@
 
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

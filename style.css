@@ -2002,6 +2002,80 @@ body.game-active {
   margin-top: 24px;
 }
 
+/* Mistake review: the questions this run got wrong or left to the clock */
+.missed-review {
+  margin-top: 32px;
+  border: var(--edge);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.missed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 20px;
+  border-bottom: var(--rule);
+}
+
+.missed-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.missed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missed-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 12px 20px;
+  border-bottom: var(--rule);
+}
+
+.missed-list li:last-child {
+  border-bottom: 0;
+}
+
+.missed-eq {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.missed-you,
+.missed-correct {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.missed-you {
+  color: var(--red);
+}
+
+.missed-you.is-timeout {
+  color: var(--ink-3);
+}
+
+.missed-correct {
+  color: var(--green);
+}
+
+@media (max-width: 560px) {
+  .missed-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    11. History
    -------------------------------------------------------------------------- */

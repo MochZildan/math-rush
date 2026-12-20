@@ -52,12 +52,16 @@ variables, database, or persistent disk are required.
 4. Answer each question before its own timer reaches zero. The run ends on the
    first timeout.
 
-| Level | Numbers          | Time             | Mode                            |
-| ----- | ---------------- | ---------------- | ------------------------------- |
-| 1     | 1–9              | 5 s / question   | Short answer                    |
-| 1.1   | 1–9, two-step    | 15 s / question  | Short answer                    |
-| 2     | 10–99            | 20 s / question  | Short answer                    |
-| 3     | 100–999          | 20 s / question  | Multiple choice or short answer |
+After a run, the results screen also lists every question you answered wrong
+or left to the clock, with your answer and the correct one. The review is
+capped at ten entries per run and is kept for that run only.
+
+| Level | Numbers          | Time            | Mode                            |
+| ----- | ---------------- | --------------- | ------------------------------- |
+| 1     | 1–9              | 2 s / question  | Short answer                    |
+| 1.1   | 1–9, two-step    | 5 s / question  | Short answer                    |
+| 2     | 10–99            | 10 s / question | Short answer                    |
+| 3     | 100–999          | 10 s / question | Multiple choice or short answer |
 
 **Modes**
 
