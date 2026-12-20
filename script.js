@@ -31,7 +31,7 @@
       rangeLabel: 'Numbers 1–9',
       min: 1,
       max: 9,
-      duration: 5,
+      duration: 2,
       inputOnly: true
     },
     '1.1': {
@@ -40,7 +40,7 @@
       rangeLabel: 'Two operations · 1–9',
       min: 1,
       max: 9,
-      duration: 15,
+      duration: 5,
       inputOnly: true,
       multi: true
     },
@@ -50,7 +50,7 @@
       rangeLabel: 'Numbers 10–99',
       min: 10,
       max: 99,
-      duration: 20,
+      duration: 10,
       inputOnly: true
     },
     3: {
@@ -59,7 +59,7 @@
       rangeLabel: 'Numbers 100–999',
       min: 100,
       max: 999,
-      duration: 20
+      duration: 10
     }
   };
 
